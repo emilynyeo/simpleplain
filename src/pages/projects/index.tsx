@@ -15,11 +15,14 @@ import { Separator } from "@/components/ui/separator";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { usePageTitle } from "@/hooks/use-pagetitle";
 import AllRepoData from "@/data/repos.json";
+import type { ReposData } from "@/data/types";
+
+const typedRepoData = AllRepoData as ReposData;
 
 type SortByType = "stars" | "updated" | "created";
 
 const allTopics = Array.from(
-    new Set(Object.values(AllRepoData).flatMap((repo) => repo.topics ?? []))
+    new Set(Object.values(typedRepoData).flatMap((repo) => repo.topics ?? []))
 ).sort();
 
 export default function Projects() {
@@ -54,16 +57,16 @@ export default function Projects() {
         navigate({ search: params.toString() }, { replace: true });
     };
 
-    const filteredProjects = (Object.keys(AllRepoData) as (keyof typeof AllRepoData)[])
+    const filteredProjects = (Object.keys(typedRepoData) as (keyof typeof typedRepoData)[])
         .filter((project_name) => {
-            const project = AllRepoData[project_name];
+            const project = typedRepoData[project_name];
             const topics = (project.topics ?? []) as string[];
             const matchesTopic = topicFilter === "all" || topics.includes(topicFilter);
             return matchesTopic;
         })
         .sort((a, b) => {
-            const aData = AllRepoData[a];
-            const bData = AllRepoData[b];
+            const aData = typedRepoData[a];
+            const bData = typedRepoData[b];
 
             if (sortBy === "stars") {
                 return (bData.stargazers_count ?? 0) - (aData.stargazers_count ?? 0);
@@ -169,10 +172,10 @@ function ProjectCard({
     project_name,
     setTopicFilter,
 }: {
-    project_name: keyof typeof AllRepoData;
+    project_name: keyof typeof typedRepoData;
     setTopicFilter: (val: string) => void;
 }) {
-    const repo = AllRepoData[project_name];
+    const repo = typedRepoData[project_name];
     const {
         html_url,
         preview_image,

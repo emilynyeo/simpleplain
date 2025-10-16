@@ -1,12 +1,12 @@
 import AllRepoData from "@/data/repos.json";
+import type { RepoData, ReposData } from "./types";
+
+const typedRepoData = AllRepoData as ReposData;
 
 export const featuredRepos = [
     "simpleplain",
-    "pm25.github.io",
-    "SimplePlus-BeamerTheme",
-    "SimpleDarkBlue-BeamerTheme",
-    "Semi-Supervised-Regression",
-    "simpleplain",
-] as (keyof typeof AllRepoData)[];
+] as (keyof typeof typedRepoData)[];
 
-export const FeaturedRepoData = featuredRepos.map((key) => AllRepoData[key]);
+export const FeaturedRepoData: RepoData[] = featuredRepos
+    .map((key) => typedRepoData[key])
+    .filter((repo): repo is RepoData => repo !== undefined);
